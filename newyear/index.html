@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="내 인스타 프로필이 새해 파티장이 돼요 · Skin Sister">
+<meta property="og:description" content="새해 릴스 만드는 법, 프롬프트 그대로">
+<meta property="og:image" content="poster.jpg">
+<title>Skin Sister 자료실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* 레이아웃: 휴대폰 한 손 스크롤용 한 단 자료 — 위에 결과 영상, 아래로 STEP 카드, 프롬프트는 복사 상자 */
+:root{
+  --bg:#F6F7FB; --paper:#FFFFFF; --ink:#1E2537; --muted:#626B82; --line:#E1E5F0;
+  --peri:#8FA8DF; --peri-soft:#E6ECFA; --sapphire:#2F4C9A; --burgundy:#7A1C2C; --code:#F1F3F9;
+  --display:"Pinyon Script","Snell Roundhand",cursive;
+  --head:"Noto Serif KR","Apple SD Gothic Neo",serif;
+  --body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151F; --paper:#1A1F2C; --ink:#EEF1F8; --muted:#A3ABC0; --line:#2C3346;
+  --peri:#A9BEEB; --peri-soft:#243050; --sapphire:#9DB4F0; --burgundy:#E58A9A; --code:#151A26; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151F; --paper:#1A1F2C; --ink:#EEF1F8; --muted:#A3ABC0; --line:#2C3346;
+  --peri:#A9BEEB; --peri-soft:#243050; --sapphire:#9DB4F0; --burgundy:#E58A9A; --code:#151A26; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+.brand .script{font-family:var(--display);font-size:40px;color:var(--sapphire);line-height:1}
+.brand small{font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.eyebrow{margin-top:28px;font-size:13px;letter-spacing:.08em;color:var(--burgundy);font-weight:700}
+h1{font-family:var(--head);font-size:clamp(28px,7vw,40px);line-height:1.3;margin:8px 0 12px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{background:var(--peri-soft);color:var(--sapphire);font-size:13px;font-weight:500;padding:4px 11px;border-radius:999px;font-variant-numeric:tabular-nums}
+.result{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:28px}
+.result video{width:100%;max-width:100%;aspect-ratio:9/16;border-radius:16px;background:#000;display:block}
+.result ul{margin:0;padding-left:18px;color:var(--muted)}
+.result li{margin-bottom:6px}
+.result h3{margin:0 0 8px;font-family:var(--head);font-size:18px}
+@media (max-width:560px){.result{grid-template-columns:1fr}.result video{max-width:300px;margin:0 auto}}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 28px;align-items:end}
+.inputs figure{margin:0;min-width:0}
+.inputs img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.inputs figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+@media (max-width:560px){.inputs{grid-template-columns:1fr 1fr 1fr;gap:8px}}
+.kw{display:inline-block;margin-top:10px;font-weight:700;color:var(--burgundy);font-size:18px}
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:30px}
+.toc b{display:block;margin-bottom:6px}
+.toc ol{margin:0;padding-left:20px}
+.step{margin-top:36px}
+.step .num{font-family:var(--mono);font-size:13px;color:var(--burgundy);letter-spacing:.1em}
+.step h2{font-family:var(--head);font-size:23px;margin:4px 0 10px;text-wrap:balance}
+.step p{margin:0 0 10px}
+.note{border-left:3px solid var(--peri);background:var(--peri-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
+.copybox{position:relative;background:var(--code);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.copybox .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.copybox pre{margin:0;padding:12px 14px;max-height:260px;overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+button.copy{font:inherit;font-size:13px;font-weight:700;color:var(--paper);background:var(--sapphire);border:0;border-radius:8px;padding:5px 12px;cursor:pointer}
+button.copy:focus-visible{outline:2px solid var(--burgundy);outline-offset:2px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.set div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.set span{display:block;font-size:12px;color:var(--muted)}
+.set strong{font-variant-numeric:tabular-nums}
+.lessons{display:grid;gap:10px;margin-top:12px}
+.lesson{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lesson b{color:var(--burgundy)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+th{color:var(--muted);font-weight:500}
+td:last-child,th:last-child{text-align:right}
+.cta{margin-top:44px;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 18px}
+.cta .script{font-family:var(--display);font-size:46px;color:var(--sapphire);line-height:1.1}
+.cta p{margin:6px 0 0;color:var(--muted)}
+footer{margin-top:28px;font-size:12px;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="brand">
+    <span class="script">Skin Sister</span>
+    <small>무료 자료 · AI 영상</small>
+  </header>
+
+  <div class="eyebrow">HIGGSFIELD · 2026.12.31</div>
+  <h1>내 인스타 프로필이 새해 파티장이 돼요</h1>
+  <p class="lead">내 프로필 화면을 진짜 벽처럼 세우고, 프로필 동그라미에서 내가 뛰어내려 미러볼과 2027 풍선으로 꾸민 뒤, 렌즈에 입김 하트를 그리며 끝나요. 실제로 쓴 프롬프트와 설정을 순서대로 정리했어요.</p>
+
+  <div class="chips">
+    <span class="chip">2026.12.31</span><span class="chip">STEP 6개</span><span class="chip">GPT Image 2.6</span><span class="chip">Nano Banana Pro</span><span class="chip">Seedance 2.6</span>
+    <span class="chip">9:16</span><span class="chip">본편 8초 + 하트 5초</span><span class="chip">전체 약 95 크레딧</span>
+  </div>
+
+  <section class="result" aria-label="완성 영상">
+    <video src="result.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+    <div>
+      <h3>완성 영상 흐름</h3>
+      <ul>
+        <li>0~2초 · 프로필 동그라미에 앉아 있다가 바닥으로 뛰어내려요</li>
+        <li>2~4초 · 빙글 돌며 미러볼을 던지면 위에 걸리고, 반짝이 커튼이 내려와요</li>
+        <li>4~6.5초 · 금색 2027 풍선을 프로필 벽에 붙여요</li>
+        <li>6.5~8초 · 불이 꺼지고 조명이 켜지면서 반짝이 종이가 떨어져요</li>
+        <li>8~14초 · 카메라 앞으로 걸어와 렌즈에 입김을 불고, 손가락으로 하트를 그려요</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="inputs" aria-label="만든 이미지">
+    <figure><img src="img_capture.jpg" alt="세로로 만든 인스타 프로필 화면" loading="lazy"><figcaption>① 프로필 화면</figcaption></figure>
+    <figure><img src="img_wall.jpg" alt="프로필 화면을 입체 글씨 벽으로 바꾼 이미지" loading="lazy"><figcaption>② 3D 프로필 벽</figcaption></figure>
+    <figure><img src="img_first.jpg" alt="프로필 동그라미에 앉아 미러볼을 든 첫 장면" loading="lazy"><figcaption>③ 첫 장면</figcaption></figure>
+  </section>
+
+  <nav class="toc" aria-label="목차">
+    <b>이 자료에 들어 있는 것</b>
+    <ol>
+      <li>프로필 화면을 3D 벽으로 바꾸기</li>
+      <li>첫 장면 사진 만들기 (얼굴 지키기)</li>
+      <li>본편 8초 만들기</li>
+      <li>하트 엔딩 5초 이어 만들기</li>
+      <li>반짝이·글씨는 편집에서</li>
+      <li>잘 나오게 하는 팁</li>
+    </ol>
+  </nav>
+
+  <section class="step">
+    <div class="num">STEP 01</div>
+    <h2>프로필 화면을 3D 벽으로 바꾸기</h2>
+    <p>휴대폰에서 내 프로필 맨 위 화면을 캡처해 9:16으로 잘라요. Higgsfield Image에서 GPT Image 2.6을 고르고 캡처를 넣은 뒤 아래 문장을 붙여 넣어요. 9:16, 약 1 크레딧.</p>
+    <div class="copybox">
+      <div class="bar"><span>3D 벽 프롬프트</span><button class="copy" type="button" data-target="p1">복사</button></div>
+      <pre id="p1">[SKIN SISTER · PROFILE WALL]
+Turn my Instagram profile screenshot into a real photographed room that fills the whole 9:16 frame.
+
+THE WALL
+- My profile becomes a light warm-grey plaster wall.
+- My username, verified badge, back arrow, bell and dots become thick raised 3D letters mounted on the wall, at the top.
+- My round profile photo becomes a deep, empty, dark round hole in the wall with a thick grey 3D rim — big enough for me to sit in.
+- My name, category and bio lines sit on the wall as raised 3D text, exactly as written in the screenshot.
+- The two buttons become real 3D blocks on the wall: a bright Instagram-blue block that says [Follow] and a grey block that says [Message].
+- Below the buttons, two lines of raised navy 3D letters: [@myid Follow me] / [Comment 'LINK' below].
+
+KEEP
+Every word spelled exactly as in the screenshot and easy to read. The lower wall stays empty down to a real grey concrete floor.
+
+LOOK
+Soft even daylight, real plaster and concrete texture, shot straight on from a locked tripod, photoreal.
+
+AVOID
+post grid · bottom navigation · highlights · changed or new text · cartoon look</pre>
+    </div>
+    <div class="note">[ ] 안은 내 계정 문구로 바꾸세요. 팔로워 숫자가 보이기 싫으면 캡처에서 먼저 지우고 넣으세요. 버튼과 아래 두 줄로 "팔로우하고 댓글" 요청이 영상 내내 벽에 붙어 있어요.</div>
+  </section>
+
+  <section class="step">
+    <div class="num">STEP 02</div>
+    <h2>첫 장면 사진 만들기 (얼굴 지키기)</h2>
+    <p>얼굴이 나와 닮아야 하는 사진은 <strong>Nano Banana Pro</strong>로 만들어요. 제가 해 보니 같은 사진을 넣어도 GPT Image보다 얼굴이 훨씬 덜 바뀌었어요. ① 3D 벽 → ② 내 사진 순서로 넣어요. 9:16, 약 2 크레딧.</p>
+    <div class="copybox">
+      <div class="bar"><span>첫 장면 프롬프트</span><button class="copy" type="button" data-target="p2">복사</button></div>
+      <pre id="p2">[SKIN SISTER · FIRST FRAME]
+Place me (image 2) into the scene of image 1.
+
+FACE
+Keep my face exactly identical to image 2 — same eyes, nose, lips, face shape and skin. Keep my [long straight dark hair].
+
+SCENE
+Keep image 1 exactly: same wall, same 3D text, same buttons, same camera, wide shot with the concrete floor.
+
+ME
+I sit on the lower rim inside the round profile hole, legs dangling over the wall, holding a silver disco ball in one hand and a bundle of hanging silver sequin strands in the other. Soft smile, eyes open.
+Outfit: [cream-white long coat dress, brown leather gloves, black sheer tights, black heels].
+
+LOOK
+Realistic photo, soft daylight. Remove anything I was holding in image 2.</pre>
+    </div>
+    <div class="note">내 사진은 얼굴이 정면으로 선명하게 나온 실제 사진 한 장이면 돼요. 이 사진이 영상의 첫 화면이 되니까, 얼굴이 마음에 들 때까지 여기서 고르세요.</div>
+  </section>
+
+  <section class="step">
+    <div class="num">STEP 03</div>
+    <h2>본편 8초 만들기</h2>
+    <p>Video에서 Seedance 2.6을 고르고 ① 첫 장면 → ② 내 사진 → ③ 3D 벽 순서로 넣어요. 장면을 초 단위로 적어 주면 한 번에 이어지는 영상이 나와요.</p>
+    <div class="set">
+      <div><span>모델</span><strong>Seedance 2.6</strong></div>
+      <div><span>비율</span><strong>9:16</strong></div>
+      <div><span>길이</span><strong>8초</strong></div>
+      <div><span>화질</span><strong>720p</strong></div>
+      <div><span>크레딧</span><strong>56</strong></div>
+    </div>
+    <div class="copybox">
+      <div class="bar"><span>본편 프롬프트</span><button class="copy" type="button" data-target="p3">복사</button></div>
+      <pre id="p3">[SKIN SISTER · NEW YEAR PROFILE PARTY · 8s · 9:16]
+
+WHAT HAPPENS
+I jump out of my own profile photo and turn my profile wall into a New Year's Eve party.
+
+INPUTS
+@Image1 = the opening frame: me sitting in the round profile hole.
+@Image2 = my face and hair. Reference only.
+@Image3 = the exact wall text. Reference only.
+
+CAMERA
+One continuous take from an iPhone on a tripod. The camera never moves and never gets closer: always the wide shot of the whole wall and floor.
+
+RULES
+- Every word on the wall stays fixed and readable.
+- Same face as @Image2 and same outfit as @Image1 in every frame. Only one of me.
+
+BEATS
+0–1.8s  I lean forward, jump out of the hole and land softly on the concrete floor.
+1.8–4s  I spin once, toss the disco ball up and fling the sequin strands out. The ball catches and hangs above the hole; the strands drape down the left side of the wall like a curtain.
+4–6.5s  I press big shiny gold foil balloon numbers "2027" onto the wall, right of the empty hole.
+6.5–8s  The room lights dim, a warm spotlight switches on, the disco ball throws moving light dots, silver confetti falls, and I turn to the camera and smile.
+
+FEEL
+Real coat, hair, sequin and balloon movement. Realistic textures.
+
+AVOID
+camera move · zoom · text changes · a second me · outfit change · cartoon look</pre>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="num">STEP 04</div>
+    <h2>하트 엔딩 5초 이어 만들기</h2>
+    <p>본편의 <strong>마지막 화면을 캡처</strong>해서 다음 영상의 시작 이미지로 넣어요. 옷과 조명이 그대로 이어지고, 내 사진도 한 장 같이 넣어 얼굴을 잡아 줘요.</p>
+    <div class="set">
+      <div><span>길이</span><strong>5초</strong></div>
+      <div><span>화질</span><strong>720p</strong></div>
+      <div><span>크레딧</span><strong>35</strong></div>
+    </div>
+    <div class="copybox">
+      <div class="bar"><span>하트 엔딩 프롬프트</span><button class="copy" type="button" data-target="p4">복사</button></div>
+      <pre id="p4">[SKIN SISTER · LENS HEART · 5s · 9:16]
+
+INPUTS
+Start frame = the last frame of my party video.
+@Image1 = my face. Keep it exactly.
+
+CAMERA
+Continue from the start frame in one take. The phone stays fixed on the tripod.
+
+BEATS
+0–2s  I walk from the decorated wall toward the phone until my face and shoulders fill the frame.
+2–2.8s  I lean in and breathe softly on the lens. The lens fogs with condensation.
+2.8–3.8s  With one gloved fingertip I draw a small heart in the fog.
+3.8–5s  The fog clears, I look into the lens with a warm smile and blow a kiss.
+
+LOOK
+Party lights, disco-ball dots and gold 2027 balloons soft behind me. Natural phone autofocus, real skin texture, real condensation.</pre>
+    </div>
+    <div class="note">저는 하트가 완성되는 순간에서 끊고 그 화면을 1.8초 멈췄어요. 키스까지 넣을지는 취향이에요.</div>
+  </section>
+
+  <section class="step">
+    <div class="num">STEP 05</div>
+    <h2>반짝이·글씨는 편집에서</h2>
+    <p>두 영상을 이어 붙인 뒤 반짝이 종이, 미러볼 빛점, 반짝이는 별을 편집에서 얹었어요. AI로 다시 만들면 사람과 얼굴까지 바뀌지만, 편집으로 얹으면 사람은 그대로예요.</p>
+    <p>"Happy New Year 2027"과 "팔로우하고 댓글" 문구도 마지막 화면에 글씨로 올려요. 얼굴은 가리지 않게 위쪽과 아래쪽에 두세요.</p>
+    <div class="note">옷 색이 마음에 안 들면(예: 안에 비친 치마 색) 그 색만 편집에서 바꾸면 돼요. 영상을 새로 만들 필요가 없어요.</div>
+  </section>
+
+  <section class="step">
+    <div class="num">STEP 06</div>
+    <h2>잘 나오게 하는 팁</h2>
+    <div class="lessons">
+      <div class="lesson"><b>장면마다 사진을 따로 만들지 마세요.</b> 만들 때마다 얼굴이 조금씩 달라져요. 첫 장면 한 장만 만들고, 나머지는 영상 한 번에 이어서 만드세요.</div>
+      <div class="lesson"><b>얼굴은 Nano Banana Pro로.</b> 같은 사진을 넣어도 GPT Image는 얼굴을 새로 그리는 일이 많았어요.</div>
+      <div class="lesson"><b>본편은 멀리서 찍은 화면으로.</b> 카메라를 고정하고 "가까이 오지 않기"를 적어 두면 얼굴이 크게 바뀌지 않아요.</div>
+      <div class="lesson"><b>클로즈업은 따로, 짧게.</b> 얼굴이 크게 나오는 장면은 5초로 따로 만들고, 마음에 안 들면 그 부분만 빼면 돼요.</div>
+    </div>
+    <p style="color:var(--muted);font-size:14px">2026년 12월 제 계정 기준이에요. 결과는 생성할 때마다 조금씩 달라지고, 다시 만들 때마다 크레딧이 들어요.</p>
+  </section>
+
+  <section class="cta">
+    <div class="script">Skin Sister</div>
+    <p>친구에게도 보내고 싶다면 릴스 댓글에 키워드를 남겨 주세요. DM으로 바로 보내 드려요.</p>
+    <span class="kw">댓글 “새해”</span>
+    <p><strong>인스타그램 @v.ego_ceo</strong></p>
+  </section>
+
+  <footer>
+    © Skin Sister 유지은
+  </footer>
+</div>
+</div>
+
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){
+  b.addEventListener('click', function(){
+    var el = document.getElementById(b.dataset.target), text = el.textContent;
+    function done(){ b.textContent = '복사됨'; setTimeout(function(){ b.textContent = '복사'; }, 1600); }
+    function fallback(){ var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = '선택됨 · ⌘C'; setTimeout(function(){ b.textContent = '복사'; }, 2200); }
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch(e){ fallback(); }
+  });
+});
+</script>
+
+</body></html>
