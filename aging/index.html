@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="코로나 급노화 피부, 제가 바꾼 두 가지 · Skin Sister">
+<meta property="og:description" content="파데프리와 클렌징, 파메스테틱 제품으로 정리한 루틴">
+<meta property="og:image" content="poster.jpg">
+<title>Skin Sister 자료실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* 레이아웃: 휴대폰 한 손 스크롤용 한 단 자료 — 위에 결과 영상, 아래로 STEP 카드, 프롬프트는 복사 상자 */
+:root{
+  --bg:#F6F7FB; --paper:#FFFFFF; --ink:#1E2537; --muted:#626B82; --line:#E1E5F0;
+  --peri:#8FA8DF; --peri-soft:#E6ECFA; --sapphire:#2F4C9A; --burgundy:#7A1C2C; --code:#F1F3F9;
+  --display:"Pinyon Script","Snell Roundhand",cursive;
+  --head:"Noto Serif KR","Apple SD Gothic Neo",serif;
+  --body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151F; --paper:#1A1F2C; --ink:#EEF1F8; --muted:#A3ABC0; --line:#2C3346;
+  --peri:#A9BEEB; --peri-soft:#243050; --sapphire:#9DB4F0; --burgundy:#E58A9A; --code:#151A26; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151F; --paper:#1A1F2C; --ink:#EEF1F8; --muted:#A3ABC0; --line:#2C3346;
+  --peri:#A9BEEB; --peri-soft:#243050; --sapphire:#9DB4F0; --burgundy:#E58A9A; --code:#151A26; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+.brand .script{font-family:var(--display);font-size:40px;color:var(--sapphire);line-height:1}
+.brand small{font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.eyebrow{margin-top:28px;font-size:13px;letter-spacing:.08em;color:var(--burgundy);font-weight:700}
+h1{font-family:var(--head);font-size:clamp(28px,7vw,40px);line-height:1.3;margin:8px 0 12px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{background:var(--peri-soft);color:var(--sapphire);font-size:13px;font-weight:500;padding:4px 11px;border-radius:999px;font-variant-numeric:tabular-nums}
+.result{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:28px}
+.result video{width:100%;max-width:100%;aspect-ratio:9/16;border-radius:16px;background:#000;display:block}
+.result ul{margin:0;padding-left:18px;color:var(--muted)}
+.result li{margin-bottom:6px}
+.result h3{margin:0 0 8px;font-family:var(--head);font-size:18px}
+@media (max-width:560px){.result{grid-template-columns:1fr}.result video{max-width:300px;margin:0 auto}}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 28px;align-items:end}
+.inputs figure{margin:0;min-width:0}
+.inputs img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.inputs figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+@media (max-width:560px){.inputs{grid-template-columns:1fr 1fr 1fr;gap:8px}}
+.kw{display:inline-block;margin-top:10px;font-weight:700;color:var(--burgundy);font-size:18px}
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:30px}
+.toc b{display:block;margin-bottom:6px}
+.toc ol{margin:0;padding-left:20px}
+.step{margin-top:36px}
+.step .num{font-family:var(--mono);font-size:13px;color:var(--burgundy);letter-spacing:.1em}
+.step h2{font-family:var(--head);font-size:23px;margin:4px 0 10px;text-wrap:balance}
+.step p{margin:0 0 10px}
+.note{border-left:3px solid var(--peri);background:var(--peri-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
+.copybox{position:relative;background:var(--code);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.copybox .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.copybox pre{margin:0;padding:12px 14px;max-height:260px;overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+button.copy{font:inherit;font-size:13px;font-weight:700;color:var(--paper);background:var(--sapphire);border:0;border-radius:8px;padding:5px 12px;cursor:pointer}
+button.copy:focus-visible{outline:2px solid var(--burgundy);outline-offset:2px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.set div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.set span{display:block;font-size:12px;color:var(--muted)}
+.set strong{font-variant-numeric:tabular-nums}
+.lessons{display:grid;gap:10px;margin-top:12px}
+.lesson{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lesson b{color:var(--burgundy)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+th{color:var(--muted);font-weight:500}
+td:last-child,th:last-child{text-align:right}
+.cta{margin-top:44px;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 18px}
+.cta .script{font-family:var(--display);font-size:46px;color:var(--sapphire);line-height:1.1}
+.cta p{margin:6px 0 0;color:var(--muted)}
+footer{margin-top:28px;font-size:12px;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.cta h3{font-family:var(--head);font-size:21px;margin:10px 0 6px;text-wrap:balance}
+.cta ul{list-style:none;padding:0;margin:14px auto 0;max-width:420px;text-align:left}
+.cta li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.prod{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.prod img{width:100%;max-height:150px;object-fit:contain;display:block}
+.prod h3{margin:0 0 2px;font-family:var(--head);font-size:19px}
+.prod .role{font-size:13px;color:var(--burgundy);font-weight:700;letter-spacing:.04em}
+.prod ol,.prod ul{margin:6px 0 0;padding-left:18px}
+.prod li{margin-bottom:4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.pair div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.pair b{display:block;color:var(--sapphire)}
+.ratio{display:grid;gap:8px;margin:12px 0}
+.ratio div{display:grid;grid-template-columns:110px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:15px}
+.bar{height:14px;border-radius:7px;background:var(--peri-soft);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:7px}
+.ratio strong{text-align:right;font-family:var(--mono)}
+.buy{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:14px}
+.buy ol{margin:6px 0 0;padding-left:20px}
+@media (max-width:420px){.prod{grid-template-columns:80px minmax(0,1fr)}.pair{grid-template-columns:1fr}.ratio div{grid-template-columns:92px minmax(0,1fr) 44px}}
+.kakao{margin:22px auto 0;max-width:440px;background:#FEE500;color:#191919;border-radius:16px;padding:20px 18px}
+.kakao p{margin:0;color:#191919}
+.kakao .k1{font-size:15px}
+.kakao .k2{font-family:var(--head);font-size:22px;font-weight:700;margin:2px 0 12px}
+.kid{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#fff;border-radius:12px;padding:12px}
+.kid span{font-size:14px;color:#555}
+.kid strong{font-size:26px;letter-spacing:.02em}
+.kid button.copy{background:#191919;color:#fff}
+.kakao .k3{font-size:13px;margin-top:10px;color:#3a3a3a}
+</style>
+
+<div class="wrap">
+  <header class="brand">
+    <span class="script">Skin Sister</span>
+    <small>무료 자료 · 홈케어</small>
+  </header>
+
+  <div class="eyebrow">SKIN SISTER · 2027.01.01</div>
+  <h1>코로나 급노화 피부, 제가 바꾼 두 가지</h1>
+  <p class="lead">코로나 때 면역력이 떨어져 레이저도 시술도 할 수 없는 피부였어요. 그래서 제가 가장 먼저 바꾼 건 <strong>세안 방법</strong>과 <strong>파운데이션</strong>이었어요. 제가 매일 쓰는 파메스테틱 제품으로 순서대로 정리했어요.</p>
+
+  <div class="chips">
+    <span class="chip">클렌징 3단계</span><span class="chip">파데프리 3종</span><span class="chip">아침 · 저녁 루틴</span><span class="chip">쿠션 비율</span>
+  </div>
+
+  <div class="kakao" style="margin:0 0 26px;max-width:none">
+    <p class="k1">더 자세한 상담 · 개인 코칭 신청</p>
+    <div class="kid" style="margin-top:10px"><span>카카오톡 ID</span><strong id="kid0">v.ego_ceo</strong><button class="copy" type="button" data-target="kid0">복사</button></div>
+  </div>
+
+  <section class="result" aria-label="영상">
+    <video src="result.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+    <div>
+      <h3>이 자료에 담긴 것</h3>
+      <ul>
+        <li>세게, 자주 씻던 습관을 바꾼 클렌징 순서</li>
+        <li>세안 직후 수분을 채우는 첫 단계</li>
+        <li>파운데이션 대신 바르는 파데프리 3종</li>
+        <li>외출용 파데프리 쿠션 비율</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="목차">
+    <b>순서</b>
+    <ol>
+      <li>클렌징: 문지르지 말고 굴리듯</li>
+      <li>세안 직후 첫 단계</li>
+      <li>파데프리: 파운데이션 대신 스킨케어</li>
+      <li>바르는 순서와 쿠션 비율</li>
+      <li>이것만은 지켜 주세요</li>
+    </ol>
+  </nav>
+
+  <section class="step">
+    <div class="num">PART 01 · CLEANSING</div>
+    <h2>문지르지 말고 굴리듯 씻어요</h2>
+    <p>예전엔 깨끗이 씻으려고 세게, 자주 세안했어요. 예민해진 피부에는 그게 오히려 장벽을 무너뜨렸어요. 그래서 <strong>힘을 빼고, 굴리듯, 정해진 시간만</strong> 씻는 방법으로 바꿨어요.</p>
+
+    <div class="prod">
+      <img src="lopol.webp" alt="로션폴리싱 용기" loading="lazy">
+      <div>
+        <div class="role">1차 세안 · 아침 · 저녁</div>
+        <h3>로션폴리싱</h3>
+        <ol>
+          <li>마른 손에 덜어요. 메이크업한 날·건조한 날은 큰 동전, 맨얼굴은 작은 동전만큼.</li>
+          <li>손끝 힘을 빼고 지문면으로 얼굴 전체를 50초 굴리듯.</li>
+          <li>물을 살짝 묻혀 하얗게 풀어 준 뒤 미지근한 물로 헹궈요.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="prod">
+      <img src="gelpol.webp" alt="겔폴리싱 용기" loading="lazy">
+      <div>
+        <div class="role">2차 세안 · 저녁만</div>
+        <h3>겔폴리싱</h3>
+        <ol>
+          <li>로션폴리싱의 절반 양만 덜어요.</li>
+          <li>물을 묻혀 거품을 내고 50초 부드럽게.</li>
+          <li>미지근한 물로 깨끗하게 헹궈요.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div><b>아침</b>로션폴리싱 하나로 가볍게</div>
+      <div><b>저녁</b>로션폴리싱 → 겔폴리싱 두 번 세안</div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="num">PART 02 · FIRST STEP</div>
+    <h2>세안 직후, 수분부터 채워요</h2>
+    <div class="prod">
+      <img src="gelst.webp" alt="겔스타터 용기" loading="lazy">
+      <div>
+        <div class="role">세안 후 첫 단계 · 아침 · 저녁</div>
+        <h3>겔스타터</h3>
+        <ol>
+          <li>버블 용기에 덜어 거품을 얼굴에 올려요.</li>
+          <li>손바닥으로 지그시 눌러 흡수시켜요.</li>
+          <li>건조한 날은 2~3번 겹쳐 발라요.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="note">바탕이 촉촉해야 다음에 바르는 파데프리가 들뜨지 않아요.</div>
+  </section>
+
+  <section class="step">
+    <div class="num">PART 03 · NO FOUNDATION</div>
+    <h2>파운데이션 대신, 스킨케어로 바르는 3종</h2>
+    <p>모공을 막지 않도록 파운데이션을 끊고, 스킨케어처럼 바르는 제품으로 바꿨어요.</p>
+
+    <div class="prod">
+      <img src="viban.webp" alt="비반콴트망카 로션 용기" loading="lazy">
+      <div>
+        <div class="role">재생 베이스</div>
+        <h3>비반콴트망카 로션</h3>
+        <p>비비가 아니라 PDRN이 든 베이지색 연어 재생크림이에요. 살구빛 베이지라 바르면 피부 톤이 자연스럽게 살아나요.</p>
+        <ul><li>아침 · 저녁 스킨케어 마지막에 얇게</li><li>예민한 부위는 한 번 더 덧바르기</li></ul>
+      </div>
+    </div>
+
+    <div class="prod">
+      <img src="coated.webp" alt="파이널밤 코티드 용기" loading="lazy">
+      <div>
+        <div class="role">세럼 비비 · 건성 · U존</div>
+        <h3>파이널밤 코티드</h3>
+        <p>톤 · 결 · 마무리를 한 번에. 촉촉한 물광 마무리라 건조한 피부, 볼 · 턱에 잘 맞아요.</p>
+      </div>
+    </div>
+
+    <div class="prod">
+      <img src="final.webp" alt="파이널밤 용기" loading="lazy">
+      <div>
+        <div class="role">커버 비비 · 지성 · T존</div>
+        <h3>파이널밤</h3>
+        <p>세럼 비비에 커버를 한 방울 더한 산뜻한 세미매트. 0.5~1펌프를 얇게 여러 번 레이어링해요.</p>
+      </div>
+    </div>
+
+    <div class="prod">
+      <img src="finish.webp" alt="피니쉬 로션 용기" loading="lazy">
+      <div>
+        <div class="role">재생 선크림 · SPF50+</div>
+        <h3>피니쉬 로션</h3>
+        <p>파데프리 베이스이자 하이라이터인 꾸덕한 재생 선크림. 아침 마지막 단계에 얼굴 전체에 얇게 펴 발라요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="num">PART 04 · ORDER &amp; RATIO</div>
+    <h2>바르는 순서와 쿠션 비율</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>순서</th><th>제품</th><th>방법</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>비반콴트망카 로션</td><td>얇게 펴 발라 바탕을 촉촉하게</td></tr>
+        <tr><td>2</td><td>비반 + 코티드(또는 파이널밤)</td><td>손등에 섞어 톡톡 두드려 얹기</td></tr>
+        <tr><td>3</td><td>피니쉬 로션</td><td>마지막에 얇게, 광까지 정리</td></tr>
+      </tbody>
+    </table></div>
+    <p>외출할 땐 세 가지를 섞어 쿠션에 담아 수정해요.</p>
+    <div class="ratio" aria-label="파데프리 쿠션 비율">
+      <div><span>비반 로션</span><span class="bar"><i style="width:100%;background:#D6AA82"></i></span><strong>1</strong></div>
+      <div><span>피니쉬 로션</span><span class="bar"><i style="width:33%;background:#CFD6E6"></i></span><strong>1/3</strong></div>
+      <div><span>코티드</span><span class="bar"><i style="width:17%;background:#E8D0B2"></i></span><strong>1/6</strong></div>
+    </div>
+    <p style="color:var(--muted);font-size:14px">예) 비반 6 : 피니쉬 2 : 코티드 1. 커버가 더 필요한 날은 파이널밤을 조금 더해요.</p>
+  </section>
+
+  <section class="step">
+    <div class="num">PART 05 · TIPS</div>
+    <h2>이것만은 지켜 주세요</h2>
+    <div class="lessons">
+      <div class="lesson"><b>문지르지 말고 톡톡.</b> 세안도, 파데프리도 문지르면 각질이 일어나고 피부가 예민해져요.</div>
+      <div class="lesson"><b>세안은 정해진 시간만.</b> 오래, 자주 씻는다고 더 깨끗해지지 않아요. 50초면 충분해요.</div>
+      <div class="lesson"><b>남들이 좋다는 것 말고 내 피부에 맞게.</b> 같은 제품도 피부 타입에 따라 양과 순서가 달라져요.</div>
+      <div class="lesson"><b>조급해하지 않기.</b> 며칠 써 보고 판단하기보다 꾸준히 바탕을 만들어 주세요.</div>
+    </div>
+    <p style="color:var(--muted);font-size:14px">제 피부로 직접 해 온 홈케어 경험이에요. 피부 상태에 따라 맞는 방법이 다를 수 있어요.</p>
+
+    <div class="buy">
+      <b>구매 방법</b>
+      <ol>
+        <li>파메스테틱(pharme.com) 로그인 → 프로모션</li>
+        <li>처음이시면 프로필 링크 → 회원가입 후 파메 채팅</li>
+        <li>퍼스널코드 pep9308 · 스킨시스터 유지은</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="script">Skin Sister</div>
+    <h3>내 피부에 맞는 방법을 찾는 순간</h3>
+    <p>예민하고, 뭘 발라도 흡수가 안 되고, 레이저를 못 하는 피부. 코로나 이후 급격히 달라진 피부를 1:1로 함께 봅니다.</p>
+    <ul>
+      <li>· 피부 타입 · 고민 진단</li>
+      <li>· 파데프리 조합 · 비율 맞춤</li>
+      <li>· 세안 습관 교정</li>
+      <li>· 홈케어 루틴 1:1 설계</li>
+    </ul>
+    <div class="kakao">
+      <p class="k1">더 자세한 상담은</p>
+      <p class="k2">카카오톡으로 개인 코칭 신청</p>
+      <div class="kid"><span>카카오톡 ID</span><strong id="kid">v.ego_ceo</strong><button class="copy" type="button" data-target="kid">복사</button></div>
+      <p class="k3">카카오톡 → 친구 추가 → ID 검색에 <b>v.ego_ceo</b>를 입력해 주세요.</p>
+    </div>
+    <p style="margin-top:14px"><strong>인스타그램 @v.ego_ceo</strong></p>
+  </section>
+
+  <footer>
+    © Skin Sister 유지은
+  </footer>
+</div>
+
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){
+  b.addEventListener('click', function(){
+    var el = document.getElementById(b.dataset.target), text = el.textContent;
+    function done(){ b.textContent = '복사됨'; setTimeout(function(){ b.textContent = '복사'; }, 1600); }
+    function fallback(){ var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = '선택됨'; setTimeout(function(){ b.textContent = '복사'; }, 2200); }
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch(e){ fallback(); }
+  });
+});
+</script>
+</body></html>
